@@ -1,0 +1,141 @@
+GitHub Push Permission Issue - Troubleshooting and Resolution Document
+
+Author: Prashanth Environment: Linux (Ubuntu), Git, GitHub Repository:
+https://github.com/prasa880/git-test Date: 2026-02-24
+
+  ----------------------
+  1. Issue Description
+  ----------------------
+
+While attempting to push code to the GitHub repository, the following
+error occurred:
+
+ERROR: Permission to prasa880/git-test.git denied to zerotouchcpe.
+fatal: Could not read from remote repository.
+
+This prevented pushing local commits to the remote repository.
+
+  --------------------------
+  2. Initial Investigation
+  --------------------------
+
+Verified the configured remote URL using:
+
+git remote -v
+
+Confirmed repository URL was pointing to:
+git@github.com:prasa880/git-test.git
+
+However, authentication was occurring with the wrong GitHub account.
+
+  ------------------------------------
+  3. SSH Authentication Verification
+  ------------------------------------
+
+Verified SSH authentication using:
+
+ssh -T git@github.com
+
+Initial authentication showed incorrect GitHub user (zerotouchcpe).
+
+This confirmed that the SSH key configured in the system was associated
+with a different GitHub account.
+
+  ---------------
+  4. Root Cause
+  ---------------
+
+The root cause was incorrect SSH authentication mapping:
+
+-   System SSH key was associated with another GitHub account.
+-   GitHub rejected push requests due to insufficient permissions.
+-   SSH configuration and identity mismatch.
+
+  ------------------------------------
+  5. Troubleshooting Steps Performed
+  ------------------------------------
+
+Step 1: Verified SSH key existence
+
+ls ~/.ssh
+
+Confirmed SSH keys were present.
+
+------------------------------------------------------------------------
+
+Step 2: Verified SSH authentication
+
+ssh -T git@github.com
+
+Confirmed correct authentication as:
+
+Hi prasa880! You’ve successfully authenticated.
+
+------------------------------------------------------------------------
+
+Step 3: Verified and corrected remote URL
+
+git remote set-url origin git@github.com:prasa880/git-test.git
+
+------------------------------------------------------------------------
+
+Step 4: Verified remote configuration
+
+git remote -v
+
+Output:
+
+origin git@github.com:prasa880/git-test.git (fetch) origin
+git@github.com:prasa880/git-test.git (push)
+
+------------------------------------------------------------------------
+
+Step 5: Attempted push operation
+
+git push origin main
+
+Result:
+
+Everything up-to-date
+
+Push operation successful.
+
+  --------------------------------
+  6. Final Working Configuration
+  --------------------------------
+
+Remote repository URL: git@github.com:prasa880/git-test.git
+
+SSH authentication verified with correct account.
+
+Git push operation successful.
+
+  --------------------------
+  7. Commands Used Summary
+  --------------------------
+
+git remote -v git remote set-url origin
+git@github.com:prasa880/git-test.git ssh -T git@github.com git push
+origin main
+
+  --------------------
+  8. Lessons Learned
+  --------------------
+
+-   SSH authentication must match repository owner account.
+-   Always verify SSH authentication using ssh -T.
+-   Ensure correct remote URL configuration.
+-   SSH authentication is preferred over HTTPS.
+-   Avoid account conflicts when using multiple GitHub accounts.
+
+  ---------------
+  9. Conclusion
+  ---------------
+
+The issue was successfully resolved by correcting SSH authentication and
+remote repository configuration. The system is now properly configured
+to push code to the GitHub repository.
+
+  -----------------
+  End of Document
+  -----------------
